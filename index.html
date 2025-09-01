@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Seni Seviyorum 🌹</title>
+<style>
+  :root{
+    --bg1:#ffecd2;
+    --bg2:#ffafbd;
+    --accent:#ff4d6d;
+    --dark:#2b2b2b;
+  }
+  html,body{height:100%;margin:0;font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing:antialiased;}
+  body{
+    display:flex;align-items:center;justify-content:center;
+    background: radial-gradient(circle at 10% 10%, #fff7f8 0%, transparent 10%),
+                linear-gradient(135deg,var(--bg1),var(--bg2));
+    overflow:hidden;color:var(--dark);
+  }
+
+  .card{
+    width:min(760px,94vw);
+    background:rgba(255,255,255,0.65);
+    backdrop-filter: blur(6px);
+    border-radius:20px;
+    padding:28px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    text-align:center;
+  }
+
+  h1.title{
+    margin:0 0 14px 0;
+    font-size:clamp(20px,3.6vw,28px);
+    letter-spacing:0.6px;
+  }
+  p.sub{
+    margin:0 0 18px 0;
+    opacity:0.85;font-size:clamp(13px,2.2vw,15px)
+  }
+
+  .stage{
+    display:flex;align-items:center;justify-content:center;gap:24px;flex-direction:column;
+    padding:10px 6px 6px 6px;
+  }
+
+  /* rose button */
+  .rose-btn{
+    width:230px;height:230px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;user-select:none;
+    transition:transform .35s cubic-bezier(.2,.9,.3,1);
+    transform-origin:center;
+    position:relative;
+    outline:none;border:0;
+    background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.5), transparent 20%);
+  }
+  .rose-btn:active{ transform: scale(.98); }
+  .rose-btn:hover{ transform: translateY(-6px) scale(1.02); }
+  .rose-wrap{ width:74%; height:74%; display:flex; align-items:center; justify-content:center; }
+
+  /* petal floating background */
+  .petals{
+    position:absolute; inset:0; pointer-events:none;
+  }
+  .petal{
+    position:absolute; width:14px;height:22px; border-radius:8px; opacity:0.9;
+    transform-origin:center; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.08));
+    animation: floatPetal linear infinite;
+  }
+  @keyframes floatPetal{
+    0%{ transform: translateY(0) rotate(0) ; opacity:0 }
+    10%{ opacity:1}
+    100%{ transform: translateY(-260px) rotate(360deg); opacity:0}
+  }
+
+  /* hidden love text */
+  .love{
+    font-size:clamp(22px,6vw,48px);
+    font-weight:700;color:var(--accent);
+    margin-top:10px;min-height:1.2em;
+    opacity:0; transform: translateY(10px) scale(.98);
+    transition:opacity .45s ease, transform .45s cubic-bezier(.2,.9,.3,1);
+    text-shadow: 0 6px 18px rgba(255,77,109,0.12);
+  }
+  .love.visible{ opacity:1; transform: translateY(0) scale(1); }
+
+  /* typewriter small flourish */
+  .typewriter{
+    display:inline-block; overflow:hidden; white-space:nowrap;
+    border-right: .12em solid rgba(0,0,0,0.12);
+    animation: caret .8s steps(1) infinite;
+  }
+  @keyframes caret{ 50%{ border-color: transparent;} }
+
+  /* rose bloom animation target classes */
+  .bloom .stem{ transform: translateY(-8px); transition: transform .6s cubic-bezier(.2,.9,.3,1); }
+  .bloom .bud{ transform: scale(1.08) translateY(-4px); transition: transform .6s cubic-bezier(.2,.9,.3,1); filter: drop-shadow(0 20px 30px rgba(0,0,0,0.12)); }
+  .bloom .leaf-left, .bloom .leaf-right{ transform: rotate(-6deg) translateY(-6px); transition: transform .6s cubic-bezier(.2,.9,.3,1); }
+
+  /* responsive */
+  @media (max-width:420px){
+    .rose-btn{ width:170px;height:170px; }
+    .card{ padding:20px;border-radius:16px;}
+  }
+
+  /* footer small hint */
+  .hint{ margin-top:12px;font-size:13px; color:rgba(0,0,0,0.45) }
+</style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Seni Seviyorum Gülü">
+    <h1 class="title">Güle tıkla aşkım 🌹</h1>
+    <p class="sub"></p>
+
+    <div class="stage">
+      <button class="rose-btn" id="roseBtn" aria-pressed="false" aria-label="Gülü aç">
+        <div class="petals" aria-hidden="true">
+          <!-- small floating petals; positions & durations randomized by JS -->
+        </div>
+
+        <div class="rose-wrap" aria-hidden="true">
+          <!-- Inline SVG rose (simple stylized rose) -->
+          <svg id="roseSVG" viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-hidden="true">
+            <g transform="translate(60,60)">
+              <g class="stem" transform="translate(0,12)">
+                <rect x="-3" y="6" width="6" height="46" rx="3" fill="#2e7d46"></rect>
+                <path class="leaf-left" d="M-3 22 q-18 -10 -36 2 q18 -6 36 -2" fill="#2e7d46" transform="rotate(-14) translate(-1,10)"></path>
+                <path class="leaf-right" d="M3 30 q18 8 34 -6 q-18 8 -34 6" fill="#2e7d46" transform="rotate(16) translate(2,4)"></path>
+              </g>
+
+              <g class="bud" transform="translate(0,-6) scale(1)">
+                <!-- petals (simple layered circles to look like a rose) -->
+                <ellipse rx="18" ry="16" fill="#ff6f8b"></ellipse>
+                <ellipse rx="14" ry="12" fill="#ff4d6d" transform="translate(-4,-3) rotate(-18)"></ellipse>
+                <ellipse rx="12" ry="10" fill="#ff6680" transform="translate(5,-2) rotate(22)"></ellipse>
+                <path d="M-6 -2 q6 4 12 0 q-6 6 -12 0" fill="#fff1f3" opacity="0.07"></path>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </button>
+
+      <div id="loveText" class="love" aria-live="polite"></div>
+      <div class="hint">Fatma Hanımmm ❤️</div>
+    </div>
+  </main>
+
+<script>
+  // helpers
+  const roseBtn = document.getElementById('roseBtn');
+  const card = document.querySelector('.card');
+  const loveText = document.getElementById('loveText');
+
+  // create floating petals dynamically with varied animation durations
+  const petalsContainer = document.querySelector('.petals');
+  function spawnPetals(){
+    for(let i=0;i<10;i++){
+      const el = document.createElement('div');
+      el.className='petal';
+      const size = 8 + Math.random()*18;
+      el.style.width = size+'px';
+      el.style.height = Math.max(12,size*1.4)+'px';
+      el.style.left = (20 + Math.random()*60) + '%';
+      el.style.bottom = (8 + Math.random()*12) + '%';
+      el.style.background = `linear-gradient(180deg, rgba(255,${120+Math.floor(Math.random()*60)},${120+Math.floor(Math.random()*40)},0.95), rgba(255,${40+Math.floor(Math.random()*120)},${80+Math.floor(Math.random()*80)},0.85))`;
+      el.style.borderRadius = '8px';
+      const dur = 6 + Math.random()*6;
+      el.style.animationDuration = dur + 's';
+      el.style.transform = 'rotate('+ (Math.random()*360) + 'deg)';
+      el.style.opacity = 0;
+      petalsContainer.appendChild(el);
+    }
+  }
+  spawnPetals();
+
+  // reveal function
+  let opened = false;
+  function revealLove(manual=true){
+    if(opened) return;
+    opened = true;
+    roseBtn.setAttribute('aria-pressed','true');
+    document.querySelector('#roseSVG').closest('.rose-wrap').parentElement.classList.add('bloom');
+    // show text with typewriter effect
+    const message = "Seni seviyorummmmm ❤️";
+    loveText.classList.add('visible');
+    // typewriter
+    let i = 0;
+    loveText.innerHTML = '<span class="typewriter"></span>';
+    const span = loveText.querySelector('.typewriter');
+    const interval = setInterval(()=>{
+      span.textContent += message[i++] ?? '';
+      if(i >= message.length){ clearInterval(interval); span.classList.remove('typewriter'); loveText.innerHTML = message; }
+    },60);
+
+    // gentle pulse + confetti-ish little petals burst
+    burstPetals();
+  }
+
+  // small burst around the rose when opened
+  function burstPetals(){
+    for(let i=0;i<14;i++){
+      const p = document.createElement('div');
+      p.className='petal';
+      const size = 10 + Math.random()*14;
+      p.style.width = size+'px';
+      p.style.height = Math.max(12,size*1.4)+'px';
+      p.style.left = '50%';
+      p.style.bottom = '42%';
+      p.style.background = `linear-gradient(180deg, rgba(255,${80+Math.floor(Math.random()*120)},${100+Math.floor(Math.random()*80)},0.95), rgba(255,${40+Math.floor(Math.random()*120)},${80+Math.floor(Math.random()*80)},0.85))`;
+      p.style.opacity = 1;
+      p.style.transition = 'transform 1.2s cubic-bezier(.2,.9,.3,1), opacity 1.2s ease';
+      petalsContainer.appendChild(p);
+      // random fly-out transform
+      const tx = (Math.random()*220 - 110);
+      const ty = (-100 - Math.random()*120);
+      const rot = (Math.random()*720 - 360);
+      setTimeout(()=>{ p.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${0.95+Math.random()*0.6})`; p.style.opacity=0; }, 20);
+      setTimeout(()=>{ p.remove(); },1400);
+    }
+  }
+
+  // click or touch to open
+  roseBtn.addEventListener('click', ()=> revealLove(true));
+  roseBtn.addEventListener('touchstart', ()=> revealLove(true));
+
+  // keyboard accessibility: Enter or Space triggers
+  roseBtn.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); revealLove(true); }
+  });
+
+  // optional: reveal automatically after a short delay (comment out if undesired)
+  // setTimeout(()=> revealLove(false), 4200);
+</script>
+</body>
+</html>
